@@ -1,0 +1,12 @@
+{
+  "repository": "jenn25ng/text-to-sql-study",
+  "review_pr": 45,
+  "commit": "a7fe2748616ed25e521508df94cebb4e10914496",
+  "files": {
+    "run_a4_codex.py": "d93ac11bd3e13c5d59004f5d4496e8a054c7379e3fe53d6b8428231f40a6d255",
+    "a4_selection_policy.py": "ccfe6f7ba45bdfb614045a8c4042d908767ded0d6788dcb59cd2ba0eb20d5f14",
+    "analyze_a4_candidate_validation.py": "84b1b120f4ecfb9b5d50eb2a8983393c4cab675f3cd8af391ebc6aa77a839c2f",
+    "simulate_a4_validated_selection.py": "ee8b014ff4ca34d8e64b7dac2bcb553648f2e23a11737799d56f0999762539ea",
+    "simulate_a4_validated_selection_v2.py": "3abab35563d82fbabbb481ffb9d508d41017ab70d1b4f2b5fe089d29a068323d"
+  }
+}

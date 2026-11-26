@@ -1,0 +1,20 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": null,
+    "developerName": "App developer",
+    "displayName": "text2sql",
+    "longDescription": "공유 자료실, Codex 실험 결과 비교, 문항 공동 리뷰",
+    "shortDescription": "공유 자료실, Codex 실험 결과 비교, 문항 공동 리뷰",
+    "websiteURL": "https://its-study-hub.songjaeyean.chatgpt.site"
+  },
+  "name": "text2sql",
+  "version": "1.2.0",
+  "description": "공유 자료실, Codex 실험 결과 비교, 문항 공동 리뷰",
+  "author": {
+    "name": "App developer"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

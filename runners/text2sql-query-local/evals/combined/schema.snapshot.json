@@ -1,0 +1,117 @@
+{
+  "tables": {
+    "orders": [
+      "order_id",
+      "customer_id",
+      "order_status",
+      "order_purchase_timestamp",
+      "order_approved_at",
+      "order_delivered_carrier_date",
+      "order_delivered_customer_date",
+      "order_estimated_delivery_date"
+    ],
+    "customers": [
+      "customer_id",
+      "customer_unique_id",
+      "customer_zip_code_prefix",
+      "customer_city",
+      "customer_state"
+    ],
+    "order_items": [
+      "order_id",
+      "order_item_id",
+      "product_id",
+      "seller_id",
+      "shipping_limit_date",
+      "price",
+      "freight_value"
+    ],
+    "order_payments": [
+      "order_id",
+      "payment_sequential",
+      "payment_type",
+      "payment_installments",
+      "payment_value"
+    ],
+    "order_reviews": [
+      "review_id",
+      "order_id",
+      "review_score",
+      "review_comment_title",
+      "review_comment_message",
+      "review_creation_date",
+      "review_answer_timestamp"
+    ],
+    "products": [
+      "product_id",
+      "product_category_name",
+      "product_name_lenght",
+      "product_description_lenght",
+      "product_photos_qty",
+      "product_weight_g",
+      "product_length_cm",
+      "product_height_cm",
+      "product_width_cm"
+    ],
+    "sellers": [
+      "seller_id",
+      "seller_zip_code_prefix",
+      "seller_city",
+      "seller_state"
+    ],
+    "product_category_name_translation": [
+      "product_category_name",
+      "product_category_name_english"
+    ]
+  },
+  "logical_relations": [
+    [
+      "orders.customer_id",
+      "customers.customer_id"
+    ],
+    [
+      "order_items.order_id",
+      "orders.order_id"
+    ],
+    [
+      "order_payments.order_id",
+      "orders.order_id"
+    ],
+    [
+      "order_reviews.order_id",
+      "orders.order_id"
+    ],
+    [
+      "order_items.product_id",
+      "products.product_id"
+    ],
+    [
+      "order_items.seller_id",
+      "sellers.seller_id"
+    ],
+    [
+      "products.product_category_name",
+      "product_category_name_translation.product_category_name"
+    ]
+  ],
+  "ddl": {
+    "customers": "CREATE TABLE \"customers\" (\n\"customer_id\" TEXT,\n  \"customer_unique_id\" TEXT,\n  \"customer_zip_code_prefix\" INTEGER,\n  \"customer_city\" TEXT,\n  \"customer_state\" TEXT\n)",
+    "order_items": "CREATE TABLE \"order_items\" (\n\"order_id\" TEXT,\n  \"order_item_id\" INTEGER,\n  \"product_id\" TEXT,\n  \"seller_id\" TEXT,\n  \"shipping_limit_date\" TEXT,\n  \"price\" REAL,\n  \"freight_value\" REAL\n)",
+    "order_payments": "CREATE TABLE \"order_payments\" (\n\"order_id\" TEXT,\n  \"payment_sequential\" INTEGER,\n  \"payment_type\" TEXT,\n  \"payment_installments\" INTEGER,\n  \"payment_value\" REAL\n)",
+    "order_reviews": "CREATE TABLE \"order_reviews\" (\n\"review_id\" TEXT,\n  \"order_id\" TEXT,\n  \"review_score\" INTEGER,\n  \"review_comment_title\" TEXT,\n  \"review_comment_message\" TEXT,\n  \"review_creation_date\" TEXT,\n  \"review_answer_timestamp\" TEXT\n)",
+    "orders": "CREATE TABLE \"orders\" (\n\"order_id\" TEXT,\n  \"customer_id\" TEXT,\n  \"order_status\" TEXT,\n  \"order_purchase_timestamp\" TEXT,\n  \"order_approved_at\" TEXT,\n  \"order_delivered_carrier_date\" TEXT,\n  \"order_delivered_customer_date\" TEXT,\n  \"order_estimated_delivery_date\" TEXT\n)",
+    "product_category_name_translation": "CREATE TABLE \"product_category_name_translation\" (\n\"product_category_name\" TEXT,\n  \"product_category_name_english\" TEXT\n)",
+    "products": "CREATE TABLE \"products\" (\n\"product_id\" TEXT,\n  \"product_category_name\" TEXT,\n  \"product_name_lenght\" REAL,\n  \"product_description_lenght\" REAL,\n  \"product_photos_qty\" REAL,\n  \"product_weight_g\" REAL,\n  \"product_length_cm\" REAL,\n  \"product_height_cm\" REAL,\n  \"product_width_cm\" REAL\n)",
+    "sellers": "CREATE TABLE \"sellers\" (\n\"seller_id\" TEXT,\n  \"seller_zip_code_prefix\" INTEGER,\n  \"seller_city\" TEXT,\n  \"seller_state\" TEXT\n)"
+  },
+  "notes": {
+    "orders": "한 행은 주문 1건; 주문 상태·구매 시각·배송 날짜",
+    "customers": "한 행은 customer_id 기준 주문 고객 레코드; 사람 식별은 customer_unique_id",
+    "order_items": "한 행은 주문 안 상품 항목; 가격·배송비·상품·판매자",
+    "order_payments": "한 행은 주문의 결제 항목; 결제 수단·금액; 주문당 여러 행 가능",
+    "order_reviews": "주문 리뷰와 평점·리뷰 텍스트·작성/응답 날짜; 주문당 복수 행 가능",
+    "products": "상품 속성과 포르투갈어 카테고리",
+    "sellers": "판매자 정보",
+    "product_category_name_translation": "포르투갈어 카테고리명에서 영어명으로 변환"
+  }
+}

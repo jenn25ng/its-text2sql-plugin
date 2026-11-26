@@ -1,0 +1,20 @@
+{
+  "name": "its-study-team",
+  "interface": {
+    "displayName": "잇츠스터디"
+  },
+  "plugins": [
+    {
+      "name": "text2sql",
+      "source": {
+        "source": "local",
+        "path": "./plugins/text2sql"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
